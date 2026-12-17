@@ -18,7 +18,7 @@ A guided form produces an editable brief with a suggested scope and discovery-ca
 - The brief is rule-based, so it is predictable and needs no AI key.
 
 ## Results
-ADD YOUR OWN: what you tested, on which devices, and what 3-5 people said.
+Tested the deployed app. Creating and saving a brief worked, and the saved lead appeared in the admin view. A wrong password was rejected. The first save failed with a 403 "permission denied for table leads" error. Granting select and insert to service_role fixed it.
 
 ## Limitations and next steps
 No rate limiting, email notification or real admin accounts. Scope suggestions are generic templates. Conversion impact is unmeasured; it would need an A/B test.
