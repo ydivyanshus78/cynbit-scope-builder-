@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css">
+<title>Leads</title>
+<main><h1>Saved leads</h1>
+<form id="f"><label for="p">Admin password</label><input id="p" type="password" required><button>Show leads</button></form>
+<div id="list"></div></main>
+<script>
+const list = document.getElementById("list");
+document.getElementById("f").onsubmit = async e => {
+  e.preventDefault();
+  const r = await fetch("/api/leads", { headers: { "x-admin-password": document.getElementById("p").value } });
+  const j = await r.json();
+  list.textContent = r.ok ? (j.length ? "" : "No leads yet.") : j.error;
+  if (r.ok) for (const l of j) {
+    const pre = document.createElement("pre");
+    pre.textContent = `${l.name} <${l.email}>\n${l.created_at}\n\n${l.brief}`;
+    list.append(pre);
+  }
+};
+</script>

@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css">
+<title>Project Scope Builder</title>
+<main>
+<h1>Scope your <span>project</span></h1>
+<p>Answer a few questions and get an editable brief. (Internship assessment prototype, not the official Cynbit site.)</p>
+<form id="f">
+<label for="type">Project type</label><select id="type" name="type" required><option value="">Choose…</option></select>
+<label for="problem">What problem are you solving?</label><textarea id="problem" name="problem" rows="4" required minlength="20"></textarea>
+<label for="features">Must-have features (separate with commas)</label><textarea id="features" name="features" rows="2"></textarea>
+<label for="timeline">Timeline</label><select id="timeline" name="timeline" required><option value="">Choose…</option></select>
+<label for="name">Your name</label><input id="name" name="name" required>
+<label for="email">Email</label><input id="email" name="email" type="email" required>
+<input class="hp" name="website" tabindex="-1" autocomplete="off">
+<button>Create my brief</button>
+</form>
+<section id="out" hidden><label for="brief">Your brief (edit anything)</label><textarea id="brief" rows="22"></textarea><button id="send">Send to team</button></section>
+<p id="msg" role="status"></p>
+</main>
+<script type="module">
+import { TYPES, TIMELINES, validate, makeBrief } from "./brief.js";
+const $ = id => document.getElementById(id);
+for (const [k, v] of Object.entries(TYPES)) $("type").add(new Option(v.label, k));
+for (const t of TIMELINES) $("timeline").add(new Option(t));
+const data = () => Object.fromEntries(new FormData($("f")));
+$("f").onsubmit = e => {
+  e.preventDefault();
+  const { lead, errors } = validate(data());
+  $("msg").textContent = errors.join(" ");
+  if (errors.length) return;
+  $("brief").value = makeBrief(lead); $("out").hidden = false; $("send").disabled = false;
+  $("out").scrollIntoView({ behavior: "smooth" });
+};
+$("send").onclick = async () => {
+  $("send").disabled = true; $("msg").textContent = "Sending…";
+  try {
+    const r = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data(), brief: $("brief").value }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error);
+    $("msg").textContent = "Sent. Your brief has been saved.";
+  } catch (err) { $("msg").textContent = err.message; $("send").disabled = false; }
+};
+</script>

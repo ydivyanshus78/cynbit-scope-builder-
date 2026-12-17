@@ -1,0 +1,8 @@
+body{margin:0;background:#070b12;color:#e8eef5;font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:24px}
+label{display:block;margin:16px 0 4px}
+input,select,textarea,button{box-sizing:border-box;width:100%;padding:12px;border-radius:8px;border:1px solid #2a3a4d;background:#101824;color:inherit;font:inherit}
+button{margin-top:16px;background:#006067;cursor:pointer;border:0}
+h1 span{color:#00e5ff}
+pre{white-space:pre-wrap;background:#101824;padding:12px;border-radius:8px}
+.hp{display:none}
