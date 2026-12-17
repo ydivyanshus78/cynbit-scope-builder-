@@ -5,3 +5,4 @@ create table leads (
   problem text not null, features text, timeline text not null, brief text
 );
 alter table leads enable row level security;
+grant select, insert on table public.leads to service_role;
