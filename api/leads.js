@@ -16,7 +16,7 @@ export default async function handler(req, res) {
     if (errors.length) return res.status(400).json({ error: errors.join(" ") });
     const brief = String(req.body.brief ?? "").slice(0, 5000);
     const r = await fetch(table, { method: "POST", headers, body: JSON.stringify({ ...lead, brief }) });
-    return r.ok ? res.status(201).json({ ok: true }) : res.status(502).json({ error: "Could not save. Please try again." });
+        return r.ok ? res.status(201).json({ ok: true }) : res.status(502).json({ error: "DEBUG " + r.status + " " + (await r.text()) });
   }
   if (req.method === "GET") {
     if (!pass || !same(Buffer.from(String(req.headers["x-admin-password"] ?? "")).toString("base64"), Buffer.from(pass).toString("base64")))
