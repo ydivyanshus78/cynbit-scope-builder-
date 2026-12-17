@@ -1,8 +1,8 @@
 # Cynbit Project Scope Builder
 An internship assessment prototype that turns a visitor's answers into an editable project brief and saves it as a lead.
 
-- Live demo: ADD LINK
-- Admin view: ADD LINK/admin.html
+- Live demo: https://cynbit-scope-builder.vercel.app/
+- Admin view: https://cynbit-scope-builder.vercel.app/admin.html
 
 ## Setup
 1. Run `schema.sql` in Supabase.
